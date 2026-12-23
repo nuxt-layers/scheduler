@@ -1,6 +1,6 @@
 # Resources
 
-Project architecture and public contracts are normative within their approved scope. Follow the latest accepted default branch and record exact development dependency resolution in the future package lockfile. Target proposals are not evidence of accepted compatible implementations. In this preparation the architecture baseline was `1a525f65c444283f4037150aff212b0cbed9e9e6`.
+Project architecture and public contracts are normative within their approved scope. Follow the latest accepted default branch and record exact development dependency resolution in the future package lockfile. Target proposals are not evidence of accepted compatible implementations. The accepted Clock provenance refinement is recorded in architecture PR #213; the normative source remains the current accepted default branch.
 
 | Entry | Authoritative source | Applicability |
 |---|---|---|
@@ -56,10 +56,14 @@ Project architecture and public contracts are normative within their approved sc
 | message-queue public contract | [CONTRACT.md](https://github.com/nuxt-layers/message-queue/blob/master/CONTRACT.md) | Provider/consumer interface, status and limits as stated |
 | logging public contract | [CONTRACT.md](https://github.com/nuxt-layers/logging/blob/master/CONTRACT.md) | Provider/consumer interface, status and limits as stated |
 | reporting public contract | [CONTRACT.md](https://github.com/nuxt-layers/reporting/blob/master/CONTRACT.md) | Provider/consumer interface, status and limits as stated |
-| notifications conceptual record | [docs/services/notifications/services-record.md](https://github.com/nuxt-layers/architecture/blob/master/docs/services/notifications/services-record.md) | Design fallback; contract unavailable |
-| observability conceptual record | [docs/services/observability/services-record.md](https://github.com/nuxt-layers/architecture/blob/master/docs/services/observability/services-record.md) | Design fallback; contract unavailable |
-| workflow conceptual record | [docs/capabilities/workflow/capability-record.md](https://github.com/nuxt-layers/architecture/blob/master/docs/capabilities/workflow/capability-record.md) | Design fallback; contract unavailable |
-| process conceptual record | [docs/capabilities/process/capability-record.md](https://github.com/nuxt-layers/architecture/blob/master/docs/capabilities/process/capability-record.md) | Design fallback; contract unavailable |
+| notifications public contract | [CONTRACT.md](https://github.com/nuxt-layers/notifications/blob/master/CONTRACT.md) | Published target interface; implementation status as stated |
+| notifications conceptual record | [docs/services/notifications/services-record.md](https://github.com/nuxt-layers/architecture/blob/master/docs/services/notifications/services-record.md) | Normative design |
+| observability public contract | [CONTRACT.md](https://github.com/nuxt-layers/observability/blob/master/CONTRACT.md) | Published target interface; implementation status as stated |
+| observability conceptual record | [docs/services/observability/services-record.md](https://github.com/nuxt-layers/architecture/blob/master/docs/services/observability/services-record.md) | Normative design |
+| workflow public contract | [CONTRACT.md](https://github.com/nuxt-layers/workflow/blob/master/CONTRACT.md) | Published target interface; implementation status as stated |
+| workflow conceptual record | [docs/capabilities/workflow/capability-record.md](https://github.com/nuxt-layers/architecture/blob/master/docs/capabilities/workflow/capability-record.md) | Normative design |
+| process public contract | [CONTRACT.md](https://github.com/nuxt-layers/process/blob/master/CONTRACT.md) | Published target interface; implementation status as stated |
+| process conceptual record | [docs/capabilities/process/capability-record.md](https://github.com/nuxt-layers/architecture/blob/master/docs/capabilities/process/capability-record.md) | Normative design |
 
 ## Technical references
 
@@ -67,24 +71,24 @@ The governing architecture Resources register identifies the reviewed editions a
 
 ## Coordinated target contract reconciliation
 
-The following owner PRs establish the coordinated target definitions. They are not released/implemented dependency evidence and must be accepted in dependency order. No private source required.
+The following owner PRs establish the coordinated target definitions. Published target contracts are not evidence of released or operationally accepted implementations. Theme Manager already publishes SemanticPresentationTheme 1 and its public stylesheet/default presentation; its supplementary reconciliation remains open awaiting the required `quality` check. No private source is required.
 
-| Owner | Target reconciliation |
-|---|---|
-| Architecture | [PR #213](https://github.com/nuxt-layers/architecture/pull/213) |
-| clock | [PR #57](https://github.com/nuxt-layers/clock/pull/57) |
-| iam-integration | [PR #32](https://github.com/nuxt-layers/iam-integration/pull/32) |
-| configuration | [PR #37](https://github.com/nuxt-layers/configuration/pull/37) |
-| privacy | [PR #2](https://github.com/nuxt-layers/privacy/pull/2) |
-| legal-compliance | [PR #3](https://github.com/nuxt-layers/legal-compliance/pull/3) |
-| workflow | [PR #1](https://github.com/nuxt-layers/workflow/pull/1) |
-| theme-manager | [PR #50](https://github.com/nuxt-layers/theme-manager/pull/50) |
-| audit | [PR #7](https://github.com/nuxt-layers/audit/pull/7) |
-| booking | [PR #2](https://github.com/nuxt-layers/booking/pull/2) |
-| reporting | [PR #3](https://github.com/nuxt-layers/reporting/pull/3) |
-| message-queue | [PR #8](https://github.com/nuxt-layers/message-queue/pull/8) |
-| logging | [PR #5](https://github.com/nuxt-layers/logging/pull/5) |
-| notifications | [PR #1](https://github.com/nuxt-layers/notifications/pull/1) |
-| observability | [PR #1](https://github.com/nuxt-layers/observability/pull/1) |
-| help | [PR #1](https://github.com/nuxt-layers/help/pull/1) |
-| process | [PR #1](https://github.com/nuxt-layers/process/pull/1) |
+| Owner | Target reconciliation | Publication |
+|---|---|---|
+| Architecture | [PR #213](https://github.com/nuxt-layers/architecture/pull/213) | Merged |
+| clock | [PR #57](https://github.com/nuxt-layers/clock/pull/57) | Merged |
+| iam-integration | [PR #32](https://github.com/nuxt-layers/iam-integration/pull/32) | Merged |
+| configuration | [PR #37](https://github.com/nuxt-layers/configuration/pull/37) | Merged |
+| privacy | [PR #2](https://github.com/nuxt-layers/privacy/pull/2) | Merged |
+| legal-compliance | [PR #3](https://github.com/nuxt-layers/legal-compliance/pull/3) | Merged |
+| workflow | [PR #1](https://github.com/nuxt-layers/workflow/pull/1) | Merged |
+| theme-manager | [PR #50](https://github.com/nuxt-layers/theme-manager/pull/50) | Open; supplementary, check required |
+| audit | [PR #7](https://github.com/nuxt-layers/audit/pull/7) | Merged |
+| booking | [PR #2](https://github.com/nuxt-layers/booking/pull/2) | Merged |
+| reporting | [PR #3](https://github.com/nuxt-layers/reporting/pull/3) | Merged |
+| message-queue | [PR #8](https://github.com/nuxt-layers/message-queue/pull/8) | Merged |
+| logging | [PR #5](https://github.com/nuxt-layers/logging/pull/5) | Merged |
+| notifications | [PR #1](https://github.com/nuxt-layers/notifications/pull/1) | Merged |
+| observability | [PR #1](https://github.com/nuxt-layers/observability/pull/1) | Merged |
+| help | [PR #1](https://github.com/nuxt-layers/help/pull/1) | Merged |
+| process | [PR #1](https://github.com/nuxt-layers/process/pull/1) | Merged |
