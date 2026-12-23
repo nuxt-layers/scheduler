@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "artefact": "scheduler",
+  "requirements": [
+    {
+      "id": "application-postgresql",
+      "kind": "postgresql",
+      "port": "pool",
+      "contract": "CONTRACT.md",
+      "compatibility": "Application PostgreSQL 18; owner scheduler schema; separate migration/runtime/diagnostic grants, isolation, atomic transactions, backup/restore and DB-01/APP-03/04",
+      "optional": false,
+      "failureBehavior": "Reject mutations and new claims; retain committed records and reconcile unknown outcomes after recovery; no memory fallback."
+    },
+    {
+      "id": "qualified-utc",
+      "kind": "time-assurance",
+      "port": "qualifyTime",
+      "contract": "CONTRACT.md",
+      "compatibility": "UTC-01 read-only independently qualified evidence for exact installation; freshness and maximum error bounds from Scheduler settings",
+      "optional": false,
+      "failureBehavior": "Stop unsafe planning, claims and commit; retain durable uncertainty, do not select a fallback clock."
+    },
+    {
+      "id": "temporal-execution",
+      "kind": "temporal",
+      "port": "temporal",
+      "contract": "CONTRACT.md",
+      "compatibility": "Selected Temporal H2 mTLS and namespace JWT with distinct Reader/Writer/Worker credentials through Temporal Gateway v1; SEC-01 and applicable WF-01/02, APP-03/04",
+      "optional": true,
+      "absenceBehavior": "PostgreSQL mode is independent; selected Temporal mode refuses dispatch.",
+      "failureBehavior": "Fence affected claims, reconcile prior technical effect; no silent provider switch."
+    }
+  ]
+}

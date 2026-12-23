@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1",
+  "name": "@nuxt-layers/scheduler",
+  "version": "1.0.0-target",
+  "classification": "platform",
+  "status": "target-contract",
+  "provides": [
+    {
+      "capability": "Scheduler",
+      "contractVersion": "1",
+      "interfaces": [
+        "schedule-registration",
+        "occurrence-dispatch",
+        "execution-reconciliation",
+        "scheduler-queries",
+        "incident-management",
+        "scheduler-http",
+        "scheduler-settings",
+        "scheduler-events",
+        "reporting-source",
+        "history-exchange",
+        "provider-control",
+        "error-definitions",
+        "scheduler-presentation",
+        "help-resources",
+        "internationalisation-resources"
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "capability": "Clock",
+      "contractVersion": "1",
+      "optional": false,
+      "interfaces": [
+        "current-time",
+        "temporal-validation",
+        "time-zone-interpretation",
+        "temporal-arithmetic",
+        "rule-provenance"
+      ],
+      "purpose": "Core planning and claims; Core rules; Calendar scheduling; Core rules; Calendar scheduling"
+    },
+    {
+      "capability": "UuidGenerator",
+      "contractVersion": "1",
+      "optional": false,
+      "interfaces": [
+        "generate-uuid"
+      ],
+      "purpose": "Owned record identity"
+    },
+    {
+      "capability": "ErrorNormalisation",
+      "contractVersion": "1",
+      "optional": false,
+      "interfaces": [
+        "normalise-error"
+      ],
+      "purpose": "Core errors"
+    },
+    {
+      "capability": "Configuration",
+      "contractVersion": "2",
+      "optional": true,
+      "interfaces": [
+        "effective-settings",
+        "setting-change"
+      ],
+      "purpose": "Governed live settings; Governed live settings"
+    },
+    {
+      "capability": "TemporalGateway",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "execution-port",
+        "connection-lifecycle",
+        "worker-lifecycle"
+      ],
+      "purpose": "Temporal execution mode; Temporal execution mode; Temporal execution mode"
+    },
+    {
+      "capability": "Privacy",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "disclosure-constraint",
+        "retention-coordination"
+      ],
+      "purpose": "Protected disclosure; Lawful disposition"
+    },
+    {
+      "capability": "LegalCompliance",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "qualified-constraint"
+      ],
+      "purpose": "Applicable legal constraints"
+    },
+    {
+      "capability": "SemanticPresentationTheme",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "effective-theme"
+      ],
+      "purpose": "Optional presentation-only semantic theme; managed-theme persistence not required"
+    },
+    {
+      "capability": "UI",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "component-library"
+      ],
+      "purpose": "Optional workspace"
+    }
+  ],
+  "publicExports": [
+    ".",
+    "./core",
+    "./nuxt"
+  ],
+  "ports": [
+    {
+      "port": "pool",
+      "optional": false,
+      "purpose": "Scoped PostgreSQL owner persistence"
+    },
+    {
+      "port": "clock",
+      "optional": false
+    },
+    {
+      "port": "calendarProvenance",
+      "optional": true,
+      "purpose": "Required for calendar rule planning"
+    },
+    {
+      "port": "qualifyTime",
+      "optional": false
+    },
+    {
+      "port": "uuid",
+      "optional": false
+    },
+    {
+      "port": "normaliseError",
+      "optional": false
+    },
+    {
+      "port": "resolveCaller",
+      "optional": false
+    },
+    {
+      "port": "resolveContext",
+      "optional": false
+    },
+    {
+      "port": "decide",
+      "optional": false
+    },
+    {
+      "port": "verifyProcedure",
+      "optional": false
+    },
+    {
+      "port": "verifyCustody",
+      "optional": false
+    },
+    {
+      "port": "handlers",
+      "optional": false
+    },
+    {
+      "port": "configuration",
+      "optional": true
+    },
+    {
+      "port": "constraints",
+      "optional": true
+    },
+    {
+      "port": "temporal",
+      "optional": true
+    }
+  ],
+  "integration": {
+    "compose": "createScheduler",
+    "core": "./core",
+    "nuxt": "./nuxt"
+  }
+}
