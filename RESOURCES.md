@@ -71,7 +71,7 @@ The governing architecture Resources register identifies the reviewed editions a
 
 ## Coordinated target contract reconciliation
 
-The following owner PRs establish the coordinated target definitions. Published target contracts are not evidence of released or operationally accepted implementations. Theme Manager already publishes SemanticPresentationTheme 1 and its public stylesheet/default presentation; its supplementary reconciliation remains open awaiting the required `quality` check. No private source is required.
+The following owner PRs establish the coordinated target definitions. Published target contracts are not evidence of released or operationally accepted implementations. Theme Manager already publishes SemanticPresentationTheme 1 and its public stylesheet/default presentation; its supplementary reconciliation was closed without merge by the owner because the existing interface is sufficient for Scheduler. No private source is required.
 
 | Owner | Target reconciliation | Publication |
 |---|---|---|
@@ -82,7 +82,7 @@ The following owner PRs establish the coordinated target definitions. Published 
 | privacy | [PR #2](https://github.com/nuxt-layers/privacy/pull/2) | Merged |
 | legal-compliance | [PR #3](https://github.com/nuxt-layers/legal-compliance/pull/3) | Merged |
 | workflow | [PR #1](https://github.com/nuxt-layers/workflow/pull/1) | Merged |
-| theme-manager | [PR #50](https://github.com/nuxt-layers/theme-manager/pull/50) | Open; supplementary, check required |
+| theme-manager | [PR #50](https://github.com/nuxt-layers/theme-manager/pull/50) | Closed without merge; existing published interface applies |
 | audit | [PR #7](https://github.com/nuxt-layers/audit/pull/7) | Merged |
 | booking | [PR #2](https://github.com/nuxt-layers/booking/pull/2) | Merged |
 | reporting | [PR #3](https://github.com/nuxt-layers/reporting/pull/3) | Merged |
