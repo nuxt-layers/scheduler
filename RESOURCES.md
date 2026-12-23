@@ -64,3 +64,27 @@ Project architecture and public contracts are normative within their approved sc
 ## Technical references
 
 The governing architecture Resources register identifies the reviewed editions and applicability of RFC 3339, RFC 9557, IANA time zones, RFC 5545 (recurrence vocabulary only), RFC 9562, RFC 9110, RFC 9457, OWASP ASVS 5, WCAG 2.2, W3C Trace Context and relevant privacy/security/continuity standards. Scheduler consumes temporal and UUID semantics through their owning artefacts. No new external standard edition or compliance claim is made here.
+
+## Coordinated target contract reconciliation
+
+The following owner PRs establish the coordinated target definitions. They are not released/implemented dependency evidence and must be accepted in dependency order. No private source required.
+
+| Owner | Target reconciliation |
+|---|---|
+| Architecture | [PR #213](https://github.com/nuxt-layers/architecture/pull/213) |
+| clock | [PR #57](https://github.com/nuxt-layers/clock/pull/57) |
+| iam-integration | [PR #32](https://github.com/nuxt-layers/iam-integration/pull/32) |
+| configuration | [PR #37](https://github.com/nuxt-layers/configuration/pull/37) |
+| privacy | [PR #2](https://github.com/nuxt-layers/privacy/pull/2) |
+| legal-compliance | [PR #3](https://github.com/nuxt-layers/legal-compliance/pull/3) |
+| workflow | [PR #1](https://github.com/nuxt-layers/workflow/pull/1) |
+| theme-manager | [PR #50](https://github.com/nuxt-layers/theme-manager/pull/50) |
+| audit | [PR #7](https://github.com/nuxt-layers/audit/pull/7) |
+| booking | [PR #2](https://github.com/nuxt-layers/booking/pull/2) |
+| reporting | [PR #3](https://github.com/nuxt-layers/reporting/pull/3) |
+| message-queue | [PR #8](https://github.com/nuxt-layers/message-queue/pull/8) |
+| logging | [PR #5](https://github.com/nuxt-layers/logging/pull/5) |
+| notifications | [PR #1](https://github.com/nuxt-layers/notifications/pull/1) |
+| observability | [PR #1](https://github.com/nuxt-layers/observability/pull/1) |
+| help | [PR #1](https://github.com/nuxt-layers/help/pull/1) |
+| process | [PR #1](https://github.com/nuxt-layers/process/pull/1) |

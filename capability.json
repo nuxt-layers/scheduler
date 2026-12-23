@@ -100,14 +100,13 @@
       "purpose": "Applicable legal constraints"
     },
     {
-      "capability": "ThemeManager",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "capability": "SemanticPresentationTheme",
+      "contractVersion": "1",
       "optional": true,
       "interfaces": [
         "effective-theme"
       ],
-      "purpose": "Optional workspace"
+      "purpose": "Optional presentation-only semantic theme; managed-theme persistence not required"
     },
     {
       "capability": "UI",
