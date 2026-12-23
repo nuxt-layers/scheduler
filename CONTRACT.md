@@ -733,3 +733,33 @@ G1 concerns this specification only. The following conditions govern later gates
 ## Storage maintenance binding (compatibility 1)
 
 Storage provides its Five TaskRegistration keys (storage.reconcile, storage.inventory, storage.checkpoint, storage.disposal, storage.relay) under Files compatibility 2. General Scheduler, not the Booking namespace, registers these through registerSchedule; owner storage, registrationKey and handlerName the exact task key, handlerVersion 1, sourceRef type storage-task and ID the stable registered task identity, payload {}, rule {kind:'interval',everyMs:intervalSeconds*1000,anchor:start}, start the qualified activation instant. Scope.kind installation or tenant, matching installation and tenant; sourceRef.groupId only for explicit tenant group. Storage publishes one HandlerDeclaration per key: contractVersion 1, allowedScopes both, payloadSchema empty closed object, validatePayload accepts only {}, cancellationSupport true, replaySafety evidence-required, bounded timeout from Storage's approved task budget. SourceCheck uses Storage's current trusted workload authority and registration, returns eligible only if current; reconciliation uses Storage's durable task identity/receipt before safe repeat. Scheduler owns occurrence, attempt and fence, Storage owns durable cursor and domain work. Storage-owned contribution resolves invocation into its own TaskInvocation using exact scope/source, current scoped service assertion, deadline, signal, attempt and fence. No host business adapter; an installation task is never granted cross-tenant authority by Scheduler, and Storage separately authorises each affected scope. The handler maps TaskResult.status unchanged, safe code and evidenceRef to scoped Ref; cursor, processed count and observation remain Storage evidence, not Scheduler payload. No completed result from a lost reply or stale fence. Scheduler never confirms a backup, removal or claim. Registration and invocation failure block unattended affected work rather than silently schedule another provider. Existing Booking and transport interfaces unchanged.
+
+
+## Privacy due-work binding (target, additive)
+
+Map register to SchedulerService.registerSchedule using owner 'privacy', registrationKey key, sourceRef source, handlerName handler, handlerVersion 1, elapsed positive interval and start, and a stable command key derived from the registration key. Scope is the corresponding installation or actual tenant/group. Register the two versioned handler declarations through the existing composition contribution; due-work interval ≤300 seconds, deadline-risk ≤3600 seconds. Use actual trusted SourceCheck, Invocation occurrence/attempt/fence, deadline and cancellation signal. The owner calls its bounded due-work/deadline scan with the stable occurrence identity; repeat after unknown only with existing idempotent reconciliation. Completion means recorded source processing outcome, not completed rights or confirmed owner action. Missing or misbound handler/expired fence fails closed. This registration projection adds no separate scheduler, browser route or Temporal import. Operator-driven mode uses the same owner work handlers.
+
+The following structural types are owned by this provider's public contract and need no reverse dependency on Privacy. Bind the declared facet to Privacy's matching consumer port. No context field is a credential: re-establish and check registered caller/workload, precise purpose, scope, resource, revision and expiry at the provider boundary. Reference revision is source-owned and opaque; UTC time is canonical. A verified result establishes only the observed provider fact (including verified negative states); expired, incomplete or contradictory results cannot support positive downstream use. All proposed exports are target specifications and do not claim implementation, operational acceptance or release. Existing signatures and compatibility versions remain unchanged; no alternate production fallback.
+
+```ts
+export namespace PrivacyBinding {
+  export type Identifier = string
+  export type Instant = string
+  export type Scope = { installationId: Identifier; kind: 'installation' }
+    | { installationId: Identifier; kind: 'tenant'; tenantId: Identifier; ownerGroupId: Identifier }
+  export type SourceRef = { owner: string; type: string; id: Identifier; scope: Scope; revision?: string }
+  export type Authority = { scope: Scope; controller: SourceRef; actor: SourceRef;
+    purpose: string; assurance?: SourceRef; correlationId: Identifier; deadline: Instant;
+    kind: 'person'|'representative'|'guest'|'workload'|'public-intake'; proof?: SourceRef }
+  export type ExternalResult<T> = { status:'verified'; value:T; source:SourceRef;
+    observedAt:Instant; validUntil:Instant; revision:string } |
+    { status:'refused'|'unknown'|'unavailable'; code:string }
+  export type PrivacySchedule = {key:string; source:SourceRef; start:Instant; intervalSeconds:number;
+    handler:'privacy.due-work'|'privacy.deadline-risk'; handlerVersion:1}
+  export interface PrivacySchedulePort {
+    register(c:Authority, x:PrivacySchedule):Promise<ExternalResult<SourceRef>>
+  }
+}
+```
+
+The composed provider exposes the matching PrivacyBinding interface via its server-only `privacy` facet (or typed binding adapter for direct-source composition). Only authorised registered owner operations are admitted. Provider-specific data and receipts remain provider-owned; mapping must preserve all negative and uncertain outcomes. Independent substitutes assert exact reference/scope/identity, refusal, stale/unknown evidence and idempotency where applicable; production activation requires accepted compatible implementation and evidence.
