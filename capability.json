@@ -42,7 +42,7 @@
       "purpose": "Core planning and claims; Core rules; Calendar scheduling; Core rules; Calendar scheduling"
     },
     {
-      "capability": "UuidGenerator",
+      "capability": "UUIDGenerator",
       "contractVersion": "1",
       "optional": false,
       "interfaces": [
