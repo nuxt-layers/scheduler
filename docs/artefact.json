@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 1,
+  "profile": "conceptual",
+  "id": "scheduler",
+  "name": "Scheduler",
+  "description": "Owns due-time planning, occurrences, worker attempts, leases, retries and reconciliation of source-owned background work.",
+  "kind": "service",
+  "subtype": "service",
+  "classification": "platform",
+  "ownership": "technical",
+  "designRecord": "docs/services/scheduler/services-record.md",
+  "provides": [
+    {
+      "id": "schedule-registration",
+      "type": "service",
+      "description": "Trusted task contributions, one-off and recurring schedule preview, registration and lifecycle controls."
+    },
+    {
+      "id": "occurrence-dispatch",
+      "type": "service",
+      "description": "Due planning, fenced claims, bounded execution and qualified completion."
+    },
+    {
+      "id": "execution-reconciliation",
+      "type": "service",
+      "description": "Cancellation, uncertainty reconciliation and authorised redrive."
+    },
+    {
+      "id": "scheduler-queries",
+      "type": "query",
+      "description": "Scoped schedules, occurrences, attempts, incidents, receipts and readiness."
+    },
+    {
+      "id": "incident-management",
+      "type": "command",
+      "description": "Incident acknowledgement, resolution and alert intents."
+    },
+    {
+      "id": "scheduler-http",
+      "type": "http-api",
+      "description": "Protected optional server operations."
+    },
+    {
+      "id": "scheduler-settings",
+      "type": "configuration",
+      "description": "Validated settings and effective revision."
+    },
+    {
+      "id": "scheduler-events",
+      "type": "event",
+      "description": "Committed lifecycle events, evidence and alert intents."
+    },
+    {
+      "id": "reporting-source",
+      "type": "data",
+      "description": "Authorised measures and qualified source records."
+    },
+    {
+      "id": "history-exchange",
+      "type": "service",
+      "description": "Bounded export, paused import and disposition."
+    },
+    {
+      "id": "provider-control",
+      "type": "command",
+      "description": "Fenced provider cutover and rollback."
+    },
+    {
+      "id": "error-definitions",
+      "type": "errors",
+      "description": "Versioned source errors."
+    },
+    {
+      "id": "scheduler-presentation",
+      "type": "presentation",
+      "description": "Optional embeddable administration workspace."
+    },
+    {
+      "id": "help-resources",
+      "type": "data",
+      "description": "Native help."
+    },
+    {
+      "id": "internationalisation-resources",
+      "type": "data",
+      "description": "Namespaced interface messages."
+    }
+  ],
+  "requires": [
+    {
+      "id": "clock",
+      "interface": "current-time",
+      "optional": false,
+      "scope": "Core planning and claims",
+      "rationale": "Required public contract for core planning and claims."
+    },
+    {
+      "id": "clock",
+      "interface": "temporal-validation",
+      "optional": false,
+      "scope": "Core rules",
+      "rationale": "Required public contract for core rules."
+    },
+    {
+      "id": "clock",
+      "interface": "time-zone-interpretation",
+      "optional": false,
+      "scope": "Calendar scheduling",
+      "rationale": "Required public contract for calendar scheduling."
+    },
+    {
+      "id": "clock",
+      "interface": "temporal-arithmetic",
+      "optional": false,
+      "scope": "Core rules",
+      "rationale": "Required public contract for core rules."
+    },
+    {
+      "id": "clock",
+      "interface": "rule-provenance",
+      "optional": false,
+      "scope": "Calendar scheduling",
+      "rationale": "Required public contract for calendar scheduling."
+    },
+    {
+      "id": "random-signature",
+      "interface": "generate-uuid",
+      "optional": false,
+      "scope": "Owned record identity",
+      "rationale": "Required public contract for owned record identity."
+    },
+    {
+      "id": "error-normalisation",
+      "interface": "normalise-error",
+      "optional": false,
+      "scope": "Core errors",
+      "rationale": "Required public contract for core errors."
+    },
+    {
+      "id": "configuration",
+      "interface": "effective-settings",
+      "optional": true,
+      "scope": "Governed live settings",
+      "rationale": "Required when governed live settings applies.",
+      "absenceMode": "Immutable deployment values remain available; governed live changes unavailable."
+    },
+    {
+      "id": "configuration",
+      "interface": "setting-change",
+      "optional": true,
+      "scope": "Governed live settings",
+      "rationale": "Required when governed live settings applies.",
+      "absenceMode": "Live changes unavailable."
+    },
+    {
+      "id": "temporal-gateway",
+      "interface": "execution-port",
+      "optional": true,
+      "scope": "Temporal execution mode",
+      "rationale": "Required when temporal execution mode applies.",
+      "absenceMode": "PostgreSQL mode unaffected; selected Temporal mode refuses dispatch."
+    },
+    {
+      "id": "temporal-gateway",
+      "interface": "connection-lifecycle",
+      "optional": true,
+      "scope": "Temporal execution mode",
+      "rationale": "Required when temporal execution mode applies.",
+      "absenceMode": "Selected Temporal mode unavailable."
+    },
+    {
+      "id": "temporal-gateway",
+      "interface": "worker-lifecycle",
+      "optional": true,
+      "scope": "Temporal execution mode",
+      "rationale": "Required when temporal execution mode applies.",
+      "absenceMode": "Selected Temporal mode unavailable."
+    },
+    {
+      "id": "privacy",
+      "interface": "disclosure-constraint",
+      "optional": true,
+      "scope": "Protected disclosure",
+      "rationale": "Required when protected disclosure applies.",
+      "absenceMode": "Refuse affected disclosure."
+    },
+    {
+      "id": "privacy",
+      "interface": "retention-coordination",
+      "optional": true,
+      "scope": "Lawful disposition",
+      "rationale": "Required when lawful disposition applies.",
+      "absenceMode": "Hold affected disposition."
+    },
+    {
+      "id": "legal-compliance",
+      "interface": "qualified-constraint",
+      "optional": true,
+      "scope": "Applicable legal constraints",
+      "rationale": "Required when applicable legal constraints applies.",
+      "absenceMode": "Hold affected protected operation."
+    },
+    {
+      "id": "theme-manager",
+      "interface": "effective-theme",
+      "optional": true,
+      "scope": "Optional workspace",
+      "rationale": "Required when optional workspace applies.",
+      "absenceMode": "Headless service unaffected; workspace unavailable."
+    },
+    {
+      "id": "ui",
+      "interface": "component-library",
+      "optional": true,
+      "scope": "Optional workspace",
+      "rationale": "Required when optional workspace applies.",
+      "absenceMode": "Headless service unaffected; workspace unavailable."
+    }
+  ],
+  "relationships": [
+    {
+      "target": "audit",
+      "type": "information-exchange",
+      "rationale": "Independent consumer of evidence intents and outcomes; prior custody gates protected actions."
+    },
+    {
+      "target": "authentication",
+      "type": "information-exchange",
+      "rationale": "Independently established authentication and service assurance."
+    },
+    {
+      "target": "authorisation",
+      "type": "information-exchange",
+      "rationale": "Trusted resource decisions."
+    },
+    {
+      "target": "identity",
+      "type": "information-exchange",
+      "rationale": "Current scope and principal references."
+    },
+    {
+      "target": "configuration",
+      "type": "information-exchange",
+      "rationale": "Declared settings and effective revision."
+    },
+    {
+      "target": "notifications",
+      "type": "information-exchange",
+      "rationale": "Independent subscriber of incident intents and qualified delivery disposition."
+    },
+    {
+      "target": "message-queue",
+      "type": "information-exchange",
+      "rationale": "Independent relay of committed lifecycle events."
+    },
+    {
+      "target": "logging",
+      "type": "information-exchange",
+      "rationale": "Independent diagnostic consumer."
+    },
+    {
+      "target": "observability",
+      "type": "information-exchange",
+      "rationale": "Independent qualified signal consumer."
+    },
+    {
+      "target": "reporting",
+      "type": "information-exchange",
+      "rationale": "Authorised source measures."
+    },
+    {
+      "target": "help",
+      "type": "information-exchange",
+      "rationale": "Native resource contribution."
+    },
+    {
+      "target": "workflow",
+      "type": "information-exchange",
+      "rationale": "Independently established procedure evidence and owner deadline handlers."
+    },
+    {
+      "target": "privacy",
+      "type": "information-exchange",
+      "rationale": "Qualified disclosure and disposition constraints."
+    },
+    {
+      "target": "legal-compliance",
+      "type": "information-exchange",
+      "rationale": "Applicable legal constraints."
+    },
+    {
+      "target": "clock",
+      "type": "information-exchange",
+      "rationale": "Temporal semantics and source evidence."
+    },
+    {
+      "target": "temporal-gateway",
+      "type": "information-exchange",
+      "rationale": "Technical provider observations."
+    },
+    {
+      "target": "clock",
+      "type": "interface-consumption",
+      "interface": "current-time",
+      "rationale": "Required public contract for core planning and claims."
+    },
+    {
+      "target": "clock",
+      "type": "interface-consumption",
+      "interface": "temporal-validation",
+      "rationale": "Required public contract for core rules."
+    },
+    {
+      "target": "clock",
+      "type": "interface-consumption",
+      "interface": "time-zone-interpretation",
+      "rationale": "Required public contract for calendar scheduling."
+    },
+    {
+      "target": "clock",
+      "type": "interface-consumption",
+      "interface": "temporal-arithmetic",
+      "rationale": "Required public contract for core rules."
+    },
+    {
+      "target": "clock",
+      "type": "interface-consumption",
+      "interface": "rule-provenance",
+      "rationale": "Required public contract for calendar scheduling."
+    },
+    {
+      "target": "random-signature",
+      "type": "interface-consumption",
+      "interface": "generate-uuid",
+      "rationale": "Required public contract for owned record identity."
+    },
+    {
+      "target": "error-normalisation",
+      "type": "interface-consumption",
+      "interface": "normalise-error",
+      "rationale": "Required public contract for core errors."
+    },
+    {
+      "target": "configuration",
+      "type": "interface-consumption",
+      "interface": "effective-settings",
+      "rationale": "Required when governed live settings applies."
+    },
+    {
+      "target": "configuration",
+      "type": "interface-consumption",
+      "interface": "setting-change",
+      "rationale": "Required when governed live settings applies."
+    },
+    {
+      "target": "temporal-gateway",
+      "type": "interface-consumption",
+      "interface": "execution-port",
+      "rationale": "Required when temporal execution mode applies."
+    },
+    {
+      "target": "temporal-gateway",
+      "type": "interface-consumption",
+      "interface": "connection-lifecycle",
+      "rationale": "Required when temporal execution mode applies."
+    },
+    {
+      "target": "temporal-gateway",
+      "type": "interface-consumption",
+      "interface": "worker-lifecycle",
+      "rationale": "Required when temporal execution mode applies."
+    },
+    {
+      "target": "privacy",
+      "type": "interface-consumption",
+      "interface": "disclosure-constraint",
+      "rationale": "Required when protected disclosure applies."
+    },
+    {
+      "target": "privacy",
+      "type": "interface-consumption",
+      "interface": "retention-coordination",
+      "rationale": "Required when lawful disposition applies."
+    },
+    {
+      "target": "legal-compliance",
+      "type": "interface-consumption",
+      "interface": "qualified-constraint",
+      "rationale": "Required when applicable legal constraints applies."
+    },
+    {
+      "target": "theme-manager",
+      "type": "interface-consumption",
+      "interface": "effective-theme",
+      "rationale": "Required when optional workspace applies."
+    },
+    {
+      "target": "ui",
+      "type": "interface-consumption",
+      "interface": "component-library",
+      "rationale": "Required when optional workspace applies."
+    }
+  ],
+  "governingDecisions": [
+    "ADR-0001",
+    "ADR-0008",
+    "ADR-0009",
+    "ADR-0011",
+    "ADR-0012",
+    "ADR-0015",
+    "ADR-0016",
+    "ADR-0019",
+    "ADR-0021",
+    "ADR-0022"
+  ],
+  "unresolvedRelationships": [],
+  "implementation": [
+    "typescript",
+    "nuxt-layer"
+  ],
+  "deployment": [
+    "in-process",
+    "worker"
+  ],
+  "presentation": "optional"
+}
